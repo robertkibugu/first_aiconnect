@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AI Connect Support Center</title>
+    <meta
+      name="description"
+      content="TensorPass AI Connect Support Center demo. Visitors answer on their own AI account while this site hosts the MCP support tools."
+    />
+    <meta property="og:title" content="AI Connect Support Center" />
+    <meta property="og:image" content="/og.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,560;9..144,680&family=Source+Sans+3:wght@400;560;650;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <!-- AICONNECT_SCRIPT -->
+  </head>
+  <body>
+    <a class="skip-link" href="#support-chat">Skip to support chat</a>
+
+    <header class="site-header">
+      <div class="brand">
+        <img class="brand-mark" src="/favicon.svg" alt="" width="36" height="36" />
+        <div>
+          <p class="eyebrow">TensorPass AI Connect demo</p>
+          <h1>AI Connect Support Center</h1>
+        </div>
+      </div>
+      <p class="header-note">Sample tickets and status notices for a Support Specialist walkthrough.</p>
+    </header>
+
+    <p class="frame-notice" hidden>
+      AI Wallet works on top-level pages. Open this preview in its own tab to answer with the wallet, or sign in to OpenRouter from the chat.
+    </p>
+
+    <section class="how-it-works" aria-labelledby="how-heading">
+      <h2 id="how-heading">How it works</h2>
+      <p>
+        Answers run on each visitor's own AI account through AI Wallet or OpenRouter. This server hosts the MCP tools at
+        <code>/api/mcp</code>, so the chat can search help articles, look up sample tickets, check service status, and log bug reports.
+      </p>
+    </section>
+
+    <section class="try-strip" aria-labelledby="try-heading">
+      <h2 id="try-heading">Try these first</h2>
+      <ul>
+        <li>Check ticket SUP-1042</li>
+        <li>Troubleshoot a /api/mcp CORS error</li>
+        <li>Check current service status</li>
+        <li>Log a Safari bug report</li>
+      </ul>
+    </section>
+
+    <main class="layout">
+      <section class="chat-panel" id="support-chat" aria-labelledby="chat-heading">
+        <div class="panel-heading">
+          <h2 id="chat-heading">Ask support</h2>
+          <p>The chat calls this site's MCP tools, then answers on the visitor account.</p>
+        </div>
+        <aiconnect-chat
+          variant="inline"
+          mcp="/api/mcp"
+          heading="AI Connect Support"
+          credit
+          intro="Ask about a ticket, a setup problem, or current service status."
+          placeholder="Ask about SUP-1042, CORS, or a Safari wallet issue"
+          system="You are the TensorPass AI Connect Support Center assistant. Always use the MCP tools before answering support questions. Search help articles for setup and troubleshooting, look up tickets by id or email, check service status when asked about outages or maintenance, and create a bug report only when the visitor wants to log one. Sample tickets include SUP-1042, SUP-1043, SUP-1044, and SUP-1045. Keep answers practical and concise. Do not invent ticket ids or claim that sample data is live customer data."
+          suggestions='["Check ticket SUP-1042","Why is /api/mcp returning a CORS error?","What is the current service status?","Log a Safari bug report"]'
+          tool-labels='{"search_help_articles":"Search help articles","lookup_ticket":"Look up a ticket","check_service_status":"Check service status","create_bug_report":"Log a bug report"}'
+        ></aiconnect-chat>
+      </section>
+
+      <aside class="sidebar" aria-label="Live support desk">
+        <section class="side-card">
+          <div class="side-card-head">
+            <h2>Sample tickets</h2>
+          </div>
+          <ul class="ticket-list" id="ticket-list"></ul>
+        </section>
+
+        <section class="side-card">
+          <div class="side-card-head">
+            <h2>Knowledge base</h2>
+          </div>
+          <ul class="category-list" id="category-list"></ul>
+        </section>
+
+        <section class="side-card">
+          <div class="side-card-head">
+            <h2>Service status</h2>
+            <span class="live-pill" id="status-overall">Checking</span>
+          </div>
+          <ul class="status-list" id="status-list"></ul>
+        </section>
+
+        <section class="side-card">
+          <div class="side-card-head">
+            <h2>Logged bug reports</h2>
+            <button type="button" class="refresh-button" id="refresh-button">Refresh</button>
+          </div>
+          <p class="muted" id="refresh-meta">Auto-refreshes every 8 seconds.</p>
+          <ul class="bug-list" id="bug-list"></ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer class="site-footer">
+      <p>Demo data only. Tickets, articles, and status notices are sample records for this Support Center.</p>
+    </footer>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

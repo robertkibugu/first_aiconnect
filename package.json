@@ -1,0 +1,18 @@
+{
+  "name": "ai-connect-support-center",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TensorPass AI Connect Support Center demo with a stateless Streamable HTTP MCP server.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "build": "node --check server.mjs && node --check src/mcp.mjs && node --check src/tools.mjs && node --check src/store.mjs && node --check src/cors.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2"
+  }
+}
